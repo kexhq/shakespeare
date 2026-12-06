@@ -358,7 +358,7 @@ foul withPage(options: Options, work: Page -> Any) -> Void do
       if options.watch? && !options.headless?
         IO.printError("Shakespeare stopped: ${reason}")
         IO.printError("Browser is open for inspection. Press Enter to close it.")
-        IO.getLine
+        IO.readLine
       end
       browser.close
       assert(false, "${reason}")
@@ -391,8 +391,9 @@ private do
   foul cdpRequest(transport: Server<State>, session: String, method: String,
                   params: Any, timeoutMs: Integer) -> Any or! String do
     match transport.exchange(session, method, params, timeoutMs, within: timeoutMs + 2000) do
-      Ok(value) => value
-      Error(error) => Error("CDP ${method}: ${error}")
+      Ok(value) => Ok(value)
+      Error(SlotError.Refused(reason)) => Error(reason)
+      Error(SlotError.Failed(error)) => Error("CDP ${method}: ${error}")
     end
   end
 
@@ -558,8 +559,8 @@ private do
   end
 
   foul found(locator: Locator) -> [Any] or! String do
-    let entries: [Any] = locator.page.evaluate(lookup(locator)).try
-    Ok(entries)
+    let entries = locator.page.evaluate(lookup(locator)).try
+    Ok(JSON.items(entries).or([]))
   end
 
   # Wait until the locator matches one visible element, enabled when an action
@@ -600,8 +601,8 @@ private do
   end
 
   foul mouse(page: Page, kind: String, target: Any) -> Void or! String do
-    let at = { "type": kind, x: field(target, "x"), y: field(target, "y") }
-    let event = kind == "mouseMoved" then at else at.put(:button, "left").put(:clickCount, 1)
+    let at: {String: Any} = { "type": kind, "x": field(target, "x"), "y": field(target, "y") }
+    let event = kind == "mouseMoved" then at else at.put("button", "left").put("clickCount", 1)
     command(page, "Input.dispatchMouseEvent", event).try
     Ok(())
   end
