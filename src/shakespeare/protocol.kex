@@ -32,7 +32,7 @@ serving State do
         Ok(Text(body)) => do
           let document = match JSON.parse(body) do
             Error(_) => return Error("browser sent invalid JSON")
-            Ok(value) => value
+            Ok(value) => JSON.fields(value).or({})
           end
           if document["id"] == Just(id)
             match document["error"] do

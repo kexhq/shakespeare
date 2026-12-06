@@ -33,8 +33,9 @@ jobs:
     container:
       image: ${{ vars.KEX_IMAGE || 'ghcr.io/kexhq/kex:rc' }}
     env:
-      # Kex 0.4.0-rc.3, which package.kex asks for, is not in a toolchain
-      # image yet. Build the compiler from Kex main and make Tey use it.
+      # The serving redesign (kexhq/kex#1023) is in no Kex release yet. Build
+      # the compiler from the head of its stack (kexhq/kex#1049) and make Tey
+      # use it.
       TEY_KEX: ${{ github.workspace }}/.kex-source/build/kex
       KEX: ${{ github.workspace }}/.kex-source/build/kex
       KEX_STDLIB_DIR: ${{ github.workspace }}/.kex-source/src/stdlib
@@ -54,7 +55,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: kexhq/kex
-          ref: 371bbdfff870bb415c276da814f6661905e81583
+          ref: 5eae315f4aa7162d8f14d99cb3de9e810d819472
           path: .kex-source
 
       - name: Install Kex build dependencies
