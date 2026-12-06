@@ -391,8 +391,9 @@ private do
   foul cdpRequest(transport: Server<State>, session: String, method: String,
                   params: Any, timeoutMs: Integer) -> Any or! String do
     match transport.exchange(session, method, params, timeoutMs, within: timeoutMs + 2000) do
-      Ok(value) => value
-      Error(error) => Error("CDP ${method}: ${error}")
+      Ok(value) => Ok(value)
+      Error(SlotError.Refused(reason)) => Error(reason)
+      Error(SlotError.Failed(error)) => Error("CDP ${method}: ${error}")
     end
   end
 
