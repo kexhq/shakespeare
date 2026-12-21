@@ -2,7 +2,7 @@
 # socket, so replies and events cannot be consumed by competing callers.
 module Shakespeare.Protocol
 
-using Net.HTTP.WebSocket, only: [Connection, Text, CloseMessage]
+using Net.HTTP.WebSocket, only: [Connection, TextMessage, CloseMessage]
 
 record State do
   socket : Connection
@@ -16,7 +16,7 @@ serving State do
     new.nextId = id + 1
     let envelope = { id: id, method: method, params: params }
     let message = session.empty? then envelope else envelope.put(:sessionId, session)
-    match @socket.send(Text(JSON.stringify(message))) do
+    match @socket.send(TextMessage(JSON.stringify(message))) do
       Error(error) => return Error("CDP send ${method}: ${error}")
       Ok(_) => ()
     end
@@ -29,7 +29,7 @@ serving State do
       match @socket.receiveMessage(timeout: Just(remaining.millisecond)) do
         Error(error) => return Error("CDP receive ${method}: ${error}")
         Ok(CloseMessage(_, reason)) => return Error("browser closed: ${reason}")
-        Ok(Text(body)) => do
+        Ok(TextMessage(body)) => do
           let document = match JSON.parse(body) do
             Error(_) => return Error("browser sent invalid JSON")
             Ok(value) => JSON.fields(value).or({})

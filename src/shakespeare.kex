@@ -68,7 +68,7 @@ foul launch(options: Options) -> Browser or! String do
   let visible = options.watch? && !options.headless?
   let flags = visible then sandboxed else ["--headless=new", ...sandboxed]
   let runner: Process<Any> = spawn do
-    Process.stream("sh", ["-c", supervisor, path, profile, ...flags])
+    System.stream("sh", ["-c", supervisor, path, profile, ...flags])
   end
   let portFile = FS.Path.join(profile, "DevToolsActivePort")
   # Starting Chrome is not an action: a short action timeout must not cut it off.
@@ -437,13 +437,13 @@ private do
   ].join("\n")
 
   foul superuser?() -> Bool do
-    Process.run("id", ["-u"]).map { |result| result.stdout.trim == "0" }.or(false)
+    System.run("id", ["-u"]).map { |result| result.stdout.trim == "0" }.or(false)
   end
 
   # Last resort when the browser ignores Browser.close: the profile path is
   # unique to this browser, so it names exactly the processes to stop.
   foul stopChrome(profile: String) -> Void do
-    Process.run("pkill", ["-f", profile])
+    System.run("pkill", ["-f", profile])
     ()
   end
 
@@ -560,7 +560,10 @@ private do
 
   foul found(locator: Locator) -> [Any] or! String do
     let entries = locator.page.evaluate(lookup(locator)).try
-    Ok(JSON.items(entries).or([]))
+    match entries do
+      items: [Any] => Ok(items)
+      _ => Ok([])
+    end
   end
 
   # Wait until the locator matches one visible element, enabled when an action
