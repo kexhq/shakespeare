@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "workspace": {"members": {"shakespeare": "."}, "manifest_fingerprint": "b379f6d8325c5da8650e4c809b0e033555976285ab0de8ec8c064b05ccabd4cf"},
-  "toolchain": {"kex": "0.4.0", "kex_requirement": ">= 0.4.0-rc.6", "otp": 27, "otp_requirement": ""},
+  "workspace": {"members": {"shakespeare": "."}, "manifest_fingerprint": "140ed5a48b32c009c33809767a45ad8c1f3ad38ec7463f13f6a0b6da0de3452a"},
+  "toolchain": {"kex": "0.4.0", "kex_requirement": ">= 0.4.0-rc.6", "otp": 29, "otp_requirement": ""},
   "packages": {
-    "shakespeare": {"version": "0.1.0", "source": "workspace", "git": "", "resolved": "", "commit": "", "subdir": "", "path": ".", "sha256": "", "groups": [], "dependencies": [], "plugins": {}, "workspace": true}
+    "shakespeare": {"version": "0.1.1", "source": "workspace", "git": "", "resolved": "", "commit": "", "subdir": "", "path": ".", "sha256": "", "groups": [], "dependencies": [], "plugins": {}, "workspace": true}
   },
   "plugins": {"approvals": {}}
 }
