@@ -33,12 +33,6 @@ jobs:
     container:
       image: ${{ vars.KEX_IMAGE || 'ghcr.io/kexhq/kex:rc' }}
     env:
-      # The serving redesign (kexhq/kex#1023) is on Kex main but in no release
-      # yet. Build the compiler from main and make Tey use it.
-      TEY_KEX: ${{ github.workspace }}/.kex-source/build/kex
-      KEX: ${{ github.workspace }}/.kex-source/build/kex
-      KEX_STDLIB_DIR: ${{ github.workspace }}/.kex-source/src/stdlib
-      KEX_RUNTIME_DIR: ${{ github.workspace }}/.kex-source/build/runtime/beam
       CHROME_PATH: /usr/bin/chromium
     steps:
       # procps: Shakespeare's supervisor watches its parent with `ps`, and
@@ -49,22 +43,6 @@ jobs:
           apt-get install -y --no-install-recommends git ca-certificates chromium fonts-liberation procps
 
       - uses: actions/checkout@v4
-
-      - name: Check out Kex
-        uses: actions/checkout@v4
-        with:
-          repository: kexhq/kex
-          ref: fb05f74967c887bda6f120695e655ec50d88fc00
-          path: .kex-source
-
-      - name: Install Kex build dependencies
-        run: |
-          apt-get install -y --no-install-recommends build-essential cmake libgmp-dev libpcre2-dev libreadline-dev libboost-context-dev libssl-dev erlang-dev
-
-      - name: Build Kex compiler
-        run: |
-          cmake -S .kex-source -B .kex-source/build -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release
-          cmake --build .kex-source/build --parallel 2
 
       - name: Install dependencies
         run: tey install

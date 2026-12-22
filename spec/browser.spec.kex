@@ -91,7 +91,7 @@ describe("Shakespeare browser") do
     Assert.truthy(FS.Directory.exists?(profile))
     browser.close
     Assert.falsy(FS.Directory.exists?(profile))
-    let running = Process.run("pgrep", ["-f", profile]).map { |result| result.stdout.trim }.or("")
+    let running = System.run("pgrep", ["-f", profile]).map { |result| result.stdout.trim }.or("")
     Assert.equal(running, "")
   end
 
