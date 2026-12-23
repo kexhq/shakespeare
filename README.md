@@ -16,7 +16,7 @@ Add a Shakespeare release as a Tey dependency:
 
 ```kex
 group :browser do
-  tey("shakespeare", git: "https://github.com/kexhq/shakespeare", tag: "v0.1.0")
+  tey("shakespeare", git: "https://github.com/kexhq/shakespeare", tag: "v0.1.1")
 end
 ```
 
