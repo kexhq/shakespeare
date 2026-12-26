@@ -6,7 +6,10 @@ using Net.HTTP, only: [Headers]
 # raised by the block it runs, and the case then passes.
 foul hosting(html: String, work: String -> Any) -> Void do
   let router = Net.HTTP.Router.build.get("/", do |_, _|
-    Net.HTTP.Response.binary(200, html.to(Binary).try, Headers.empty.add("Content-Type", "text/html").try)
+    match (html.to(Binary), Headers.empty.add("Content-Type", "text/html")) do
+      (Just(body), Ok(headers)) => Net.HTTP.Response.binary(200, body, headers)
+      _ => Net.HTTP.Response.text(500, "the test page could not be encoded")
+    end
   end)
   # Both failures as text: the port's, and the server's `NetError`.
   let started = match Net.Port.from(0) do
@@ -116,6 +119,7 @@ describe("Shakespeare browser") do
         page.reload().try
         Shakespeare.expect(page.locator("#out")).toHaveText("")
         Shakespeare.expect(page.getByRole("button", "Go")).toBeVisible()
+        Ok(())
       end
     end
   end
@@ -139,6 +143,7 @@ describe("Shakespeare browser") do
         page.getByRole("combobox", "Mood").select("Sunny").try
         Shakespeare.expect(page.locator("#chosen")).toHaveText("sun")
         Assert.truthy(page.locator("#mood").select("Rainy").error?)
+        Ok(())
       end
     end
   end
@@ -157,6 +162,7 @@ describe("Shakespeare browser") do
         Shakespeare.expect(page.locator("#later")).toHaveText("arrived late")
         Assert.truthy(page.locator("#people button").click().error?)
         Assert.equal(page.locator("#people button").withText("Ada").text(), Ok("Ada"))
+        Ok(())
       end
     end
   end
@@ -168,7 +174,7 @@ describe("Shakespeare browser") do
       hosting(interactive) do |base|
         Shakespeare.withPage(options(500)) do |page|
           page.goto(base).try
-          page.locator("#missing").click().try
+          page.locator("#missing").click()
         end
       end
       Ok(())
@@ -189,6 +195,7 @@ describe("Shakespeare browser") do
         Assert.equal(other.evaluate("document.cookie"), Ok(""))
         Assert.equal(page.evaluate("document.cookie"), Ok("visitor=first"))
         other.close
+        Ok(())
       end
     end
   end
@@ -217,6 +224,7 @@ describe("Shakespeare browser") do
         second.goto(base).try
         second.locator("#name").write("Bob").try
         second.close
+        Ok(())
       end
     end
     let log = FS.File.read(FS.Path.join(artifacts, "actions.log")).or("")
