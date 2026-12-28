@@ -9,7 +9,7 @@
 # Set on the repository (Settings → Secrets and variables → Actions):
 #
 #   KEX_IMAGE   variable, optional: the Kex toolchain image, when it is not
-#               ghcr.io/kexhq/kex:rc
+#               ghcr.io/kexhq/kex:latest
 name: CI
 
 on:
@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     container:
-      image: ${{ vars.KEX_IMAGE || 'ghcr.io/kexhq/kex:rc' }}
+      image: ${{ vars.KEX_IMAGE || 'ghcr.io/kexhq/kex:latest' }}
     env:
       CHROME_PATH: /usr/bin/chromium
     steps:
