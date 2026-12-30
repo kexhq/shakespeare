@@ -5,7 +5,7 @@ package "shakespeare" do
   license("LGPL-3.0-or-later")
 
   group :dev do
-    tey("changesets", git: "https://github.com/kexhq/changesets", tag: "~> 0.2")
+    tey("changesets", git: "https://github.com/kexhq/changesets", tag: "~> 0.3")
   end
 
   command("change", run: "tey plugin changesets:add", description: "Add a changeset")
