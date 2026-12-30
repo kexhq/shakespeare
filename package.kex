@@ -5,10 +5,10 @@ package "shakespeare" do
   license("LGPL-3.0-or-later")
 
   group :dev do
-    tey("changesets", git: "https://github.com/kexhq/changesets", tag: "~> 0.1")
+    tey("changesets", git: "https://github.com/kexhq/changesets", tag: "~> 0.3")
   end
 
   command("change", run: "tey plugin changesets:add", description: "Add a changeset")
-  command("release", run: "tey plugin changesets:release --also README.md", description: "Open the release pull request")
+  command("release", run: "tey plugin changesets:release --version-files README.md", description: "Open the release pull request")
   command("publish", run: "tey plugin changesets:publish", description: "Publish the release")
 end
