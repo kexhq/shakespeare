@@ -1,9 +1,10 @@
 {
   "version": 1,
-  "workspace": {"members": {"shakespeare": "."}, "manifest_fingerprint": "2eadd5928995243108766a7bdc8dcac29b7b6619460c31591f73b2ae58c89a69"},
-  "toolchain": {"kex": "0.4.0", "kex_requirement": ">= 0.4.0", "otp": 29, "otp_requirement": ""},
+  "workspace": {"members": {"shakespeare": "."}, "manifest_fingerprint": "e0a82ab8c7df90cbc6a27608bc25bf029eba12df770161b83d09c0e6700a75d1"},
+  "toolchain": {"kex": "0.4.1", "kex_requirement": ">= 0.4.0", "otp": 29, "otp_requirement": ""},
   "packages": {
-    "shakespeare": {"version": "0.1.1", "source": "workspace", "git": "", "resolved": "", "commit": "", "subdir": "", "path": ".", "sha256": "", "groups": [], "dependencies": [], "plugins": {}, "workspace": true}
+    "changesets": {"version": "0.1.0", "source": "git", "git": "https://github.com/kexhq/changesets", "resolved": "refs/tags/v0.1.0", "commit": "efbe009a1731335a99cc5ff3ce07fcf244358961", "subdir": ".", "path": "", "sha256": "0d71edd24ff886d2cb8167b90ddd484dc4ac2df9a045879c6f30b376a9ff640c", "groups": ["dev"], "dependencies": [], "plugins": {"changesets": "6eb377b5cb52d0311cf8191432f307a5dd03e5535146d4ab25a76b0a671045c2"}, "workspace": false},
+    "shakespeare": {"version": "0.1.1", "source": "workspace", "git": "", "resolved": "", "commit": "", "subdir": "", "path": ".", "sha256": "", "groups": [], "dependencies": ["changesets"], "plugins": {}, "workspace": true}
   },
-  "plugins": {"approvals": {}}
+  "plugins": {"approvals": {"changesets": "6eb377b5cb52d0311cf8191432f307a5dd03e5535146d4ab25a76b0a671045c2"}}
 }
